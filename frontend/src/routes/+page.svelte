@@ -52,7 +52,6 @@
 		<h1>Inventarübersicht</h1>
 		<p class="page-subtitle">Verwalte Vereinsgegenstände, Standorte und aktive Ausleihen.</p>
 	</div>
-	<a href="/items/new" class="btn btn-primary">+ Neuer Gegenstand</a>
 </div>
 
 {#if error}
