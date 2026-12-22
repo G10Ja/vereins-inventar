@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getItems, type Item } from '$lib/api';
+	import { formatDate, getItems, type Item } from '$lib/api';
 
 	type FilterMode = 'alle' | 'verfügbar' | 'ausgeliehen' | 'überfällig';
 
@@ -157,7 +157,7 @@
 								{#if item.current_loan}
 									<div class="borrower-cell">
 										<strong>{item.current_loan.borrower_name}</strong>
-										<span class="muted">bis {item.current_loan.due_date}</span>
+										<span class="muted">bis {formatDate(item.current_loan.due_date)}</span>
 									</div>
 								{:else}
 									<span class="muted">–</span>

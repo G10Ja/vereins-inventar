@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { getOverdueLoans, returnItem, type OverdueLoan } from '$lib/api';
+	import { formatDate, getOverdueLoans, returnItem, type OverdueLoan } from '$lib/api';
 
 	let loans = $state<OverdueLoan[]>([]);
 	let loading = $state(true);
@@ -80,7 +80,7 @@
 							<td><span class="code-chip">{loan.inventory_number}</span></td>
 							<td><a href="/items/{loan.item_id}" class="item-link">{loan.item_name}</a></td>
 							<td><strong>{loan.borrower_name}</strong></td>
-							<td>{loan.due_date}</td>
+							<td>{formatDate(loan.due_date)}</td>
 							<td><span class="badge badge-red">{loan.days_overdue} Tag(e) überfällig</span></td>
 							<td class="actions-cell">
 								<button

@@ -91,3 +91,23 @@ export const borrowItem = (id: number, borrower_name: string, due_date: string) 
 export const returnItem = (id: number) =>
 	request<Loan>(`/items/${id}/return`, { method: 'POST' });
 export const getOverdueLoans = () => request<OverdueLoan[]>('/loans/overdue');
+export function formatDate(value: string | null | undefined): string {
+	if (!value) return '–';
+
+	// Reines Datum (YYYY-MM-DD) direkt umformatieren, um Zeitzonen-Verschiebungen zu vermeiden
+	const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+	if (dateOnly) {
+		const [, year, month, day] = dateOnly;
+		return `${day}.${month}.${year}`;
+	}
+
+	// Zeitstempel (z. B. created_at, borrowed_at, returned_at)
+	const parsed = new Date(value);
+	if (Number.isNaN(parsed.getTime())) return value;
+
+	return parsed.toLocaleDateString('de-DE', {
+		day: '2-digit',
+		month: '2-digit',
+		year: 'numeric'
+	});
+}

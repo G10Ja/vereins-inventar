@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { borrowItem, deleteItem, getItem, returnItem, type ItemDetail } from '$lib/api';
+	import { borrowItem, formatDate, deleteItem, getItem, returnItem, type ItemDetail } from '$lib/api';
 
 	function dateInDays(days: number): string {
 		return new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
@@ -135,7 +135,7 @@
 					</div>
 					<div>
 						<dt>Angelegt am</dt>
-						<dd>{new Date(item.created_at).toLocaleDateString('de-DE')}</dd>
+						<dd>{formatDate(item.created_at)}</dd>
 					</div>
 					<div>
 						<dt>Bisherige Ausleihen</dt>
@@ -174,8 +174,8 @@
 								{#each item.loans as loan}
 									<tr>
 										<td><strong>{loan.borrower_name}</strong></td>
-										<td>{new Date(loan.borrowed_at).toLocaleDateString('de-DE')}</td>
-										<td>{loan.due_date}</td>
+										<td>{formatDate(loan.borrowed_at)}</td>
+										<td>{formatDate(loan.due_date)}</td>
 										<td>
 											{#if loan.returned_at}
 												<span class="returned-date">
@@ -227,7 +227,7 @@
 					<div class="active-loan-box" class:overdue={item.current_loan.is_overdue}>
 						<div class="loan-row">
 							<span>Ausgeliehen an</span>
-							<strong>{item.current_loan.borrower_name}</strong>
+							<strong>{formatDate(item.current_loan.borrower_name)}</strong>
 						</div>
 						<div class="loan-row">
 							<span>Ausgeliehen am</span>
@@ -235,7 +235,7 @@
 						</div>
 						<div class="loan-row">
 							<span>Fällig am</span>
-							<strong>{item.current_loan.due_date}</strong>
+							<strong>{formatDate(item.current_loan.due_date)}</strong>
 						</div>
 					</div>
 
